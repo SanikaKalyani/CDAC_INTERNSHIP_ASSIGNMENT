@@ -1,0 +1,301 @@
+ASSIGNMENT NUMBER 1(MYSQL)
+
+mysql> CREATE DATABASE mern_web_db;
+Query OK, 1 row affected (0.03 sec)
+
+mysql> USE mern_web_db;
+Database changed
+mysql> CREATE TABLE departments (
+    ->     department_id INT PRIMARY KEY AUTO_INCREMENT,
+    ->     department_name VARCHAR(50) UNIQUE NOT NULL,
+    ->     location VARCHAR(50) NOT NULL
+    -> );
+Query OK, 0 rows affected (0.08 sec)
+
+mysql> CREATE TABLE users (
+    ->     id INT PRIMARY KEY AUTO_INCREMENT,
+    ->     first_name VARCHAR(50) NOT NULL,
+    ->     last_name VARCHAR(50) NOT NULL,
+    ->     email VARCHAR(100) UNIQUE NOT NULL,
+    ->     phone VARCHAR(15) UNIQUE,
+    ->     city VARCHAR(50) NOT NULL,
+    ->     role ENUM('ADMIN', 'STAFF') DEFAULT 'STAFF',
+    ->     is_active BOOLEAN DEFAULT TRUE,
+    ->     department_id INT,
+    ->     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    ->
+    ->     FOREIGN KEY (department_id)
+    ->     REFERENCES departments(department_id)
+    -> );
+Query OK, 0 rows affected (0.07 sec)
+
+mysql> INSERT INTO departments
+    -> (department_id, department_name, location)
+    -> VALUES
+    -> (1, 'IT', 'Pune'),
+    -> (2, 'HR', 'Mumbai'),
+    -> (3, 'Finance', 'Nashik'),
+    -> (4, 'Marketing', 'Nagpur'),
+    -> (5, 'Sales', 'Kolhapur');
+Query OK, 5 rows affected (0.02 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> INSERT INTO users
+    -> (first_name, last_name, email, phone, city, role, department_id)
+    -> VALUES
+    -> ('Rahul', 'Patil', 'rahul@example.com', '9000000001', 'Pune', 'ADMIN', 1),
+    ->
+    -> ('Priya', 'Sharma', 'priya@example.com', '9000000002', 'Mumbai', 'STAFF', 2),
+    ->
+    -> ('Amit', 'Deshmukh', 'amit@example.com', '9000000003', 'Pune', 'STAFF', 1),
+    ->
+    -> ('Sneha', 'Joshi', 'sneha@example.com', '9000000004', 'Nashik', 'STAFF', 3),
+    ->
+    -> ('Rohan', 'Shinde', 'rohan@example.com', '9000000005', 'Mumbai', 'ADMIN', 2),
+    ->
+    -> ('Neha', 'Pawar', 'neha@example.com', '9000000006', 'Pune', 'STAFF', 1),
+    ->
+    -> ('Akash', 'Kadam', 'akash@example.com', '9000000007', 'Nagpur', 'STAFF', 4),
+    ->
+    -> ('Pooja', 'Jadhav', 'pooja@example.com', '9000000008', 'Kolhapur', 'STAFF', 5),
+    ->
+    -> ('Aditya', 'More', 'aditya@example.com', '9000000009', 'Pune', 'STAFF', 1),
+    ->
+    -> ('Sakshi', 'Kulkarni', 'sakshi@example.com', '9000000010', 'Mumbai', 'ADMIN', 2);
+Query OK, 10 rows affected (0.01 sec)
+Records: 10  Duplicates: 0  Warnings: 0
+
+Q3. Display all records from both tables
+mysql> SELECT * FROM departments;
++---------------+-----------------+----------+
+| department_id | department_name | location |
++---------------+-----------------+----------+
+|             1 | IT              | Pune     |
+|             2 | HR              | Mumbai   |
+|             3 | Finance         | Nashik   |
+|             4 | Marketing       | Nagpur   |
+|             5 | Sales           | Kolhapur |
++---------------+-----------------+----------+
+5 rows in set (0.00 sec)
+
+Q4. Display first name, last name, email and phone
+mysql> SELECT * FROM users;
++----+------------+-----------+--------------------+------------+----------+-------+-----------+---------------+---------------------+
+| id | first_name | last_name | email              | phone      | city     | role  | is_active | department_id | created_at          |
++----+------------+-----------+--------------------+------------+----------+-------+-----------+---------------+---------------------+
+|  1 | Rahul      | Patil     | rahul@example.com  | 9000000001 | Pune     | ADMIN |         1 |             1 | 2026-12-16 11:56:01 |
+|  2 | Priya      | Sharma    | priya@example.com  | 9000000002 | Mumbai   | STAFF |         1 |             2 | 2026-12-16 11:56:01 |
+|  3 | Amit       | Deshmukh  | amit@example.com   | 9000000003 | Pune     | STAFF |         1 |             1 | 2026-12-16 11:56:01 |
+|  4 | Sneha      | Joshi     | sneha@example.com  | 9000000004 | Nashik   | STAFF |         1 |             3 | 2026-12-16 11:56:01 |
+|  5 | Rohan      | Shinde    | rohan@example.com  | 9000000005 | Mumbai   | ADMIN |         1 |             2 | 2026-12-16 11:56:01 |
+|  6 | Neha       | Pawar     | neha@example.com   | 9000000006 | Pune     | STAFF |         1 |             1 | 2026-12-16 11:56:01 |
+|  7 | Akash      | Kadam     | akash@example.com  | 9000000007 | Nagpur   | STAFF |         1 |             4 | 2026-12-16 11:56:01 |
+|  8 | Pooja      | Jadhav    | pooja@example.com  | 9000000008 | Kolhapur | STAFF |         1 |             5 | 2026-12-16 11:56:01 |
+|  9 | Aditya     | More      | aditya@example.com | 9000000009 | Pune     | STAFF |         1 |             1 | 2026-12-16 11:56:01 |
+| 10 | Sakshi     | Kulkarni  | sakshi@example.com | 9000000010 | Mumbai   | ADMIN |         1 |             2 | 2026-12-16 11:56:01 |
++----+------------+-----------+--------------------+------------+----------+-------+-----------+---------------+---------------------+
+10 rows in set (0.00 sec)
+
+Q5. Display all users belonging to Pune
+mysql> SELECT *
+    -> FROM users
+    -> WHERE city = 'Pune';
++----+------------+-----------+--------------------+------------+------+-------+-----------+---------------+---------------------+
+| id | first_name | last_name | email              | phone      | city | role  | is_active | department_id | created_at          |
++----+------------+-----------+--------------------+------------+------+-------+-----------+---------------+---------------------+
+|  1 | Rahul      | Patil     | rahul@example.com  | 9000000001 | Pune | ADMIN |         1 |             1 | 2026-12-16 11:56:01 |
+|  3 | Amit       | Deshmukh  | amit@example.com   | 9000000003 | Pune | STAFF |         1 |             1 | 2026-12-16 11:56:01 |
+|  6 | Neha       | Pawar     | neha@example.com   | 9000000006 | Pune | STAFF |         1 |             1 | 2026-12-16 11:56:01 |
+|  9 | Aditya     | More      | aditya@example.com | 9000000009 | Pune | STAFF |         1 |             1 | 2026-12-16 11:56:01 |
++----+------------+-----------+--------------------+------------+------+-------+-----------+---------------+---------------------+
+4 rows in set (0.00 sec)
+
+Q6. Display all active STAFF members belonging to Pune
+mysql> SELECT *
+    -> FROM users
+    -> WHERE city = 'Pune'
+    -> AND role = 'STAFF'
+    -> AND is_active = TRUE;
++----+------------+-----------+--------------------+------------+------+-------+-----------+---------------+---------------------+
+| id | first_name | last_name | email              | phone      | city | role  | is_active | department_id | created_at          |
++----+------------+-----------+--------------------+------------+------+-------+-----------+---------------+---------------------+
+|  3 | Amit       | Deshmukh  | amit@example.com   | 9000000003 | Pune | STAFF |         1 |             1 | 2026-12-16 11:56:01 |
+|  6 | Neha       | Pawar     | neha@example.com   | 9000000006 | Pune | STAFF |         1 |             1 | 2026-12-16 11:56:01 |
+|  9 | Aditya     | More      | aditya@example.com | 9000000009 | Pune | STAFF |         1 |             1 | 2026-12-16 11:56:01 |
++----+------------+-----------+--------------------+------------+------+-------+-----------+---------------+---------------------+
+3 rows in set (0.00 sec)
+
+Q7. Display users belonging to Mumbai or Nashik
+mysql> SELECT *
+    -> FROM users
+    -> WHERE city IN ('Mumbai', 'Nashik');
++----+------------+-----------+--------------------+------------+--------+-------+-----------+---------------+---------------------+
+| id | first_name | last_name | email              | phone      | city   | role  | is_active | department_id | created_at          |
++----+------------+-----------+--------------------+------------+--------+-------+-----------+---------------+---------------------+
+|  2 | Priya      | Sharma    | priya@example.com  | 9000000002 | Mumbai | STAFF |         1 |             2 | 2026-12-16 11:56:01 |
+|  4 | Sneha      | Joshi     | sneha@example.com  | 9000000004 | Nashik | STAFF |         1 |             3 | 2026-12-16 11:56:01 |
+|  5 | Rohan      | Shinde    | rohan@example.com  | 9000000005 | Mumbai | ADMIN |         1 |             2 | 2026-12-16 11:56:01 |
+| 10 | Sakshi     | Kulkarni  | sakshi@example.com | 9000000010 | Mumbai | ADMIN |         1 |             2 | 2026-12-16 11:56:01 |
++----+------------+-----------+--------------------+------------+--------+-------+-----------+---------------+---------------------+
+4 rows in set (0.00 sec)
+
+Q8. Display all users in ascending order of first name
+mysql> SELECT *
+    -> FROM users
+    -> ORDER BY first_name ASC;
++----+------------+-----------+--------------------+------------+----------+-------+-----------+---------------+---------------------+
+| id | first_name | last_name | email              | phone      | city     | role  | is_active | department_id | created_at          |
++----+------------+-----------+--------------------+------------+----------+-------+-----------+---------------+---------------------+
+|  9 | Aditya     | More      | aditya@example.com | 9000000009 | Pune     | STAFF |         1 |             1 | 2026-12-16 11:56:01 |
+|  7 | Akash      | Kadam     | akash@example.com  | 9000000007 | Nagpur   | STAFF |         1 |             4 | 2026-12-16 11:56:01 |
+|  3 | Amit       | Deshmukh  | amit@example.com   | 9000000003 | Pune     | STAFF |         1 |             1 | 2026-12-16 11:56:01 |
+|  6 | Neha       | Pawar     | neha@example.com   | 9000000006 | Pune     | STAFF |         1 |             1 | 2026-12-16 11:56:01 |
+|  8 | Pooja      | Jadhav    | pooja@example.com  | 9000000008 | Kolhapur | STAFF |         1 |             5 | 2026-12-16 11:56:01 |
+|  2 | Priya      | Sharma    | priya@example.com  | 9000000002 | Mumbai   | STAFF |         1 |             2 | 2026-12-16 11:56:01 |
+|  1 | Rahul      | Patil     | rahul@example.com  | 9000000001 | Pune     | ADMIN |         1 |             1 | 2026-12-16 11:56:01 |
+|  5 | Rohan      | Shinde    | rohan@example.com  | 9000000005 | Mumbai   | ADMIN |         1 |             2 | 2026-12-16 11:56:01 |
+| 10 | Sakshi     | Kulkarni  | sakshi@example.com | 9000000010 | Mumbai   | ADMIN |         1 |             2 | 2026-12-16 11:56:01 |
+|  4 | Sneha      | Joshi     | sneha@example.com  | 9000000004 | Nashik   | STAFF |         1 |             3 | 2026-12-16 11:56:01 |
++----+------------+-----------+--------------------+------------+----------+-------+-----------+---------------+---------------------+
+10 rows in set (0.00 sec)
+
+Q9. Display five most recently added users based on ID
+mysql> SELECT *
+    -> FROM users
+    -> ORDER BY id DESC
+    -> LIMIT 5;
++----+------------+-----------+--------------------+------------+----------+-------+-----------+---------------+---------------------+
+| id | first_name | last_name | email              | phone      | city     | role  | is_active | department_id | created_at          |
++----+------------+-----------+--------------------+------------+----------+-------+-----------+---------------+---------------------+
+| 10 | Sakshi     | Kulkarni  | sakshi@example.com | 9000000010 | Mumbai   | ADMIN |         1 |             2 | 2026-12-16 11:56:01 |
+|  9 | Aditya     | More      | aditya@example.com | 9000000009 | Pune     | STAFF |         1 |             1 | 2026-12-16 11:56:01 |
+|  8 | Pooja      | Jadhav    | pooja@example.com  | 9000000008 | Kolhapur | STAFF |         1 |             5 | 2026-12-16 11:56:01 |
+|  7 | Akash      | Kadam     | akash@example.com  | 9000000007 | Nagpur   | STAFF |         1 |             4 | 2026-12-16 11:56:01 |
+|  6 | Neha       | Pawar     | neha@example.com   | 9000000006 | Pune     | STAFF |         1 |             1 | 2026-12-16 11:56:01 |
++----+------------+-----------+--------------------+------------+----------+-------+-----------+---------------+---------------------+
+5 rows in set (0.00 sec)
+
+Q10. Display first name, last name and department name
+mysql> SELECT
+    ->     users.first_name,
+    ->     users.last_name,
+    ->     departments.department_name
+    -> FROM users
+    -> INNER JOIN departments
+    -> ON users.department_id = departments.department_id;
++------------+-----------+-----------------+
+| first_name | last_name | department_name |
++------------+-----------+-----------------+
+| Sneha      | Joshi     | Finance         |
+| Priya      | Sharma    | HR              |
+| Rohan      | Shinde    | HR              |
+| Sakshi     | Kulkarni  | HR              |
+| Rahul      | Patil     | IT              |
+| Amit       | Deshmukh  | IT              |
+| Neha       | Pawar     | IT              |
+| Aditya     | More      | IT              |
+| Akash      | Kadam     | Marketing       |
+| Pooja      | Jadhav    | Sales           |
++------------+-----------+-----------------+
+10 rows in set (0.00 sec)
+
+Q11. Display users working in the IT department
+mysql> SELECT
+    ->     users.first_name,
+    ->     users.last_name,
+    ->     users.email
+    -> FROM users
+    -> INNER JOIN departments
+    -> ON users.department_id = departments.department_id
+    -> WHERE departments.department_name = 'IT';
++------------+-----------+--------------------+
+| first_name | last_name | email              |
++------------+-----------+--------------------+
+| Rahul      | Patil     | rahul@example.com  |
+| Amit       | Deshmukh  | amit@example.com   |
+| Neha       | Pawar     | neha@example.com   |
+| Aditya     | More      | aditya@example.com |
++------------+-----------+--------------------+
+4 rows in set (0.00 sec)
+
+Q12. Display users working in departments located in Mumbai
+mysql> SELECT
+    ->     users.first_name,
+    ->     users.last_name,
+    ->     departments.location
+    -> FROM users
+    -> INNER JOIN departments
+    -> ON users.department_id = departments.department_id
+    -> WHERE departments.location = 'Mumbai';
++------------+-----------+----------+
+| first_name | last_name | location |
++------------+-----------+----------+
+| Priya      | Sharma    | Mumbai   |
+| Rohan      | Shinde    | Mumbai   |
+| Sakshi     | Kulkarni  | Mumbai   |
++------------+-----------+----------+
+3 rows in set (0.00 sec)
+
+Q13. Display ADMIN users with their department names
+mysql> SELECT
+    ->     users.first_name,
+    ->     users.last_name,
+    ->     departments.department_name
+    -> FROM users
+    -> INNER JOIN departments
+    -> ON users.department_id = departments.department_id
+    -> WHERE users.role = 'ADMIN';
++------------+-----------+-----------------+
+| first_name | last_name | department_name |
++------------+-----------+-----------------+
+| Rohan      | Shinde    | HR              |
+| Sakshi     | Kulkarni  | HR              |
+| Rahul      | Patil     | IT              |
++------------+-----------+-----------------+
+3 rows in set (0.00 sec)
+
+Q14. Display first name, last name, user city and department name of Pune users
+mysql> SELECT
+    ->     users.first_name,
+    ->     users.last_name,
+    ->     users.city,
+    ->     departments.department_name
+    -> FROM users
+    -> INNER JOIN departments
+    -> ON users.department_id = departments.department_id
+    -> WHERE users.city = 'Pune';
++------------+-----------+------+-----------------+
+| first_name | last_name | city | department_name |
++------------+-----------+------+-----------------+
+| Rahul      | Patil     | Pune | IT              |
+| Amit       | Deshmukh  | Pune | IT              |
+| Neha       | Pawar     | Pune | IT              |
+| Aditya     | More      | Pune | IT              |
++------------+-----------+------+-----------------+
+4 rows in set (0.00 sec)
+
+Q15. Display all users with department names, sorted alphabetically by department name
+mysql> SELECT
+    ->     users.*,
+    ->     departments.department_name
+    -> FROM users
+    -> INNER JOIN departments
+    -> ON users.department_id = departments.department_id
+    -> ORDER BY departments.department_name ASC;
++----+------------+-----------+--------------------+------------+----------+-------+-----------+---------------+---------------------+-----------------+
+| id | first_name | last_name | email              | phone      | city     | role  | is_active | department_id | created_at          | department_name |
++----+------------+-----------+--------------------+------------+----------+-------+-----------+---------------+---------------------+-----------------+
+|  4 | Sneha      | Joshi     | sneha@example.com  | 9000000004 | Nashik   | STAFF |         1 |             3 | 2026-12-16 11:56:01 | Finance         |
+|  2 | Priya      | Sharma    | priya@example.com  | 9000000002 | Mumbai   | STAFF |         1 |             2 | 2026-12-16 11:56:01 | HR              |
+|  5 | Rohan      | Shinde    | rohan@example.com  | 9000000005 | Mumbai   | ADMIN |         1 |             2 | 2026-12-16 11:56:01 | HR              |
+| 10 | Sakshi     | Kulkarni  | sakshi@example.com | 9000000010 | Mumbai   | ADMIN |         1 |             2 | 2026-12-16 11:56:01 | HR              |
+|  1 | Rahul      | Patil     | rahul@example.com  | 9000000001 | Pune     | ADMIN |         1 |             1 | 2026-12-16 11:56:01 | IT              |
+|  3 | Amit       | Deshmukh  | amit@example.com   | 9000000003 | Pune     | STAFF |         1 |             1 | 2026-12-16 11:56:01 | IT              |
+|  6 | Neha       | Pawar     | neha@example.com   | 9000000006 | Pune     | STAFF |         1 |             1 | 2026-12-16 11:56:01 | IT              |
+|  9 | Aditya     | More      | aditya@example.com | 9000000009 | Pune     | STAFF |         1 |             1 | 2026-12-16 11:56:01 | IT              |
+|  7 | Akash      | Kadam     | akash@example.com  | 9000000007 | Nagpur   | STAFF |         1 |             4 | 2026-12-16 11:56:01 | Marketing       |
+|  8 | Pooja      | Jadhav    | pooja@example.com  | 9000000008 | Kolhapur | STAFF |         1 |             5 | 2026-12-16 11:56:01 | Sales           |
++----+------------+-----------+--------------------+------------+----------+-------+-----------+---------------+---------------------+-----------------+
+10 rows in set (0.00 sec)
+
+mysql>
